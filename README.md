@@ -6,7 +6,7 @@ Site estático preparado para **GitHub Pages**, construído a partir do layout d
 
 - `index.html` — Página principal com hero do Figma e formulário "deixe seu feedback para o chessnotes" (`https://formspree.io/f/xwlbbjwl`).
 - `styles.css` — Estilos responsivos (mobile-first fiel ao frame `393×852` + composição balanceada em desktop) usando tipografia **Satoshi**.
-- `assets/leomokadraw.svg` — Ilustração vetorial exportada do Figma.
+- `assets/leomokadraw.svg`, `assets/art-08.svg`, `assets/art-union.svg` — Ilustração e detalhes vetoriais exportados do Figma.
 - `.nojekyll` — Mantém o deploy puramente estático no GitHub Pages.
 
 ## Publicar no GitHub Pages
