@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>kaleo monteiro — feedback chessnotes</title>
+    <meta
+      name="description"
+      content="kaleo monteiro, product designer — deixe seu feedback para o chessnotes."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-size='18' font-weight='500'%3Ek%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero" aria-label="Apresentação de Kaleo Monteiro">
+        <header class="hero-header">
+          <div class="hero-identity">
+            <h1 class="hero-name">kaleo monteiro</h1>
+            <p class="hero-role">product designer</p>
+          </div>
+          <nav class="hero-links" aria-label="Links de contato">
+            <a
+              class="hero-link"
+              href="https://leomoka.tech"
+              target="_blank"
+              rel="noopener noreferrer"
+              >leomoka.tech</a
+            >
+            <p class="hero-handle">@leomoka</p>
+          </nav>
+        </header>
+
+        <figure class="hero-art">
+          <img
+            src="./assets/leomokadraw.svg"
+            alt="Ilustração em traço de Kaleo Monteiro usando óculos e segurando uma caneca de café"
+            width="382"
+            height="527"
+            class="hero-illustration"
+          />
+        </figure>
+      </section>
+
+      <section class="feedback" aria-labelledby="feedback-heading">
+        <div class="feedback-inner">
+          <div class="feedback-intro">
+            <h2 id="feedback-heading" class="feedback-title">
+              deixe seu feedback para o chessnotes
+            </h2>
+            <p class="feedback-subtitle">
+              ideias, bugs ou sugestões — leio todas as mensagens.
+            </p>
+          </div>
+
+          <div
+            class="form-status form-status--success"
+            data-fs-success
+            role="status"
+            aria-live="polite"
+          >
+            <p class="form-status-title">feedback enviado!</p>
+            <p class="form-status-body">
+              obrigado por compartilhar suas impressões sobre o chessnotes.
+            </p>
+          </div>
+
+          <div
+            class="form-status form-status--error"
+            data-fs-error
+            role="alert"
+          ></div>
+
+          <form
+            id="feedback-form"
+            class="feedback-form"
+            action="https://formspree.io/f/xwlbbjwl"
+            method="POST"
+          >
+            <input
+              type="hidden"
+              name="_subject"
+              value="Novo feedback — ChessNotes"
+            />
+
+            <fieldset class="field-group field-group--chips">
+              <legend class="field-label">assunto</legend>
+              <div class="chip-row">
+                <label class="chip">
+                  <input
+                    type="radio"
+                    name="categoria"
+                    value="sugestao"
+                    checked
+                  />
+                  <span>sugestão</span>
+                </label>
+                <label class="chip">
+                  <input type="radio" name="categoria" value="bug" />
+                  <span>bug</span>
+                </label>
+                <label class="chip">
+                  <input type="radio" name="categoria" value="elogio" />
+                  <span>elogio</span>
+                </label>
+                <label class="chip">
+                  <input type="radio" name="categoria" value="outro" />
+                  <span>outro</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="field-group">
+              <label class="field-label" for="email">seu e-mail</label>
+              <input
+                class="field-input"
+                type="email"
+                id="email"
+                name="email"
+                placeholder="voce@exemplo.com"
+                autocomplete="email"
+                required
+                data-fs-field
+              />
+              <span
+                class="field-error"
+                data-fs-error="email"
+                role="alert"
+              ></span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="message">mensagem</label>
+              <textarea
+                class="field-input field-textarea"
+                id="message"
+                name="message"
+                rows="4"
+                placeholder="o que você achou do chessnotes? o que pode melhorar?"
+                required
+                data-fs-field
+              ></textarea>
+              <span
+                class="field-error"
+                data-fs-error="message"
+                role="alert"
+              ></span>
+            </div>
+
+            <button
+              class="submit-btn"
+              type="submit"
+              data-fs-submit-btn
+            >
+              enviar feedback
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      window.formspree =
+        window.formspree ||
+        function () {
+          (formspree.q = formspree.q || []).push(arguments);
+        };
+      formspree('initForm', {
+        formElement: '#feedback-form',
+        formId: 'xwlbbjwl',
+      });
+    </script>
+    <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+  </body>
+</html>
