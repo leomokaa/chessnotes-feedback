@@ -20,6 +20,11 @@
 }
 
 html {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
   background-color: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
@@ -29,7 +34,13 @@ html {
 
 body {
   margin: 0;
+  width: 100%;
+  max-width: 100%;
   min-height: 100svh;
+  overflow-x: hidden;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+  touch-action: pan-y pinch-zoom;
   background-color: var(--bg);
   color: var(--ink);
 }
@@ -40,7 +51,10 @@ body {
 
 .page {
   width: 100%;
+  max-width: 100%;
   min-height: 100svh;
+  overflow-x: hidden;
+  overflow-x: clip;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -55,16 +69,19 @@ body {
   position: relative;
   width: 100%;
   max-width: 393px;
-  height: 852px;
+  aspect-ratio: 393 / 852;
+  height: auto;
   background-color: var(--bg);
   overflow: hidden;
+  overflow: clip;
   flex-shrink: 0;
+  container-type: inline-size;
 }
 
 .hero-header {
   position: absolute;
-  top: 88px;
-  left: calc(50% + 9.49px);
+  top: 10.3286%;
+  left: 52.415%;
   transform: translateX(-50%);
   width: max-content;
   max-width: calc(100% - 32px);
@@ -139,11 +156,10 @@ body {
 
 .hero-art {
   position: absolute;
-  top: 370.87px;
-  left: calc(50% + 0.48px);
-  transform: translateX(-50%);
-  width: 381.962px;
-  height: 527.13px;
+  top: 43.5293%;
+  left: 1.5267%;
+  width: 97.1914%;
+  height: 61.8697%;
   margin: 0;
   mix-blend-mode: luminosity;
   pointer-events: none;
@@ -151,83 +167,52 @@ body {
 
 .hero-illustration {
   display: block;
-  width: 381.962px;
-  height: 527.13px;
-  max-width: none;
+  width: 100%;
+  height: 100%;
 }
 
 .hero-detail {
   position: absolute;
   display: block;
-  max-width: none;
   pointer-events: none;
 }
 
 .hero-detail--seven {
-  top: 730.63px;
-  left: 125px;
-  width: 63.573px;
-  height: 105.577px;
+  top: 85.7546%;
+  left: 31.8066%;
+  width: 16.1763%;
+  height: 12.3917%;
 }
 
 .hero-detail--pizza {
-  top: 634px;
-  left: 188.91px;
-  width: 57.0914px;
-  height: 61.0889px;
+  top: 74.4131%;
+  left: 48.0682%;
+  width: 14.5271%;
+  height: 7.1701%;
 }
 
-/* Proportional scaling only on very narrow viewports (< 393px) */
-@media (max-width: 392px) {
-  .hero {
-    height: calc(100vw * 852 / 393);
-  }
-
+/* Proportional typography scaling when hero container is narrower than 393px */
+@container (max-width: 392px) {
   .hero-header {
-    top: calc(100vw * 88 / 393);
     left: 50%;
-    gap: calc(100vw * 36.77 / 393);
+    gap: 9.356cqi;
   }
 
-  .hero-name,
+  .hero-name {
+    margin-bottom: -2.1cqi;
+    font-size: clamp(22px, 7.638cqi, 30.017px);
+    line-height: 1.325;
+  }
+
   .hero-link,
   .hero-handle {
-    font-size: clamp(24px, 7.64vw, 30.017px);
+    font-size: clamp(22px, 7.638cqi, 30.017px);
     line-height: 1.325;
   }
 
   .hero-role {
-    font-size: clamp(20px, 6.11vw, 24.013px);
+    font-size: clamp(18px, 6.11cqi, 24.013px);
     line-height: 1.656;
-  }
-
-  .hero-art {
-    top: 43.53%;
-    left: 50%;
-    width: 97.19%;
-    height: auto;
-    aspect-ratio: 381.962 / 527.13;
-  }
-
-  .hero-illustration {
-    width: 100%;
-    height: 100%;
-  }
-
-  .hero-detail--seven {
-    top: 85.75%;
-    left: 31.81%;
-    width: 16.18%;
-    height: auto;
-    aspect-ratio: 63.573 / 105.577;
-  }
-
-  .hero-detail--pizza {
-    top: 74.41%;
-    left: 48.07%;
-    width: 14.53%;
-    height: auto;
-    aspect-ratio: 57.0914 / 61.0889;
   }
 }
 
@@ -237,6 +222,8 @@ body {
 
 .feedback {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   display: flex;
   justify-content: center;
   border-top: 1px solid var(--border);
@@ -246,6 +233,7 @@ body {
 .feedback-inner {
   width: 100%;
   max-width: 393px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 28px;
@@ -278,12 +266,17 @@ body {
   display: flex;
   flex-direction: column;
   gap: 20px;
+  width: 100%;
+  min-width: 0;
 }
 
 .field-group {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   margin: 0;
   padding: 0;
   border: 0;
@@ -363,12 +356,13 @@ body {
 /* Text inputs & textarea */
 .field-input {
   width: 100%;
+  max-width: 100%;
   padding: 12px 14px;
   border: 1px solid var(--border);
   border-radius: 10px;
   background-color: var(--bg);
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 400;
   line-height: 1.5;
   color: var(--ink);
@@ -495,11 +489,11 @@ body {
 @media (min-width: 960px) {
   .page {
     display: grid;
-    grid-template-columns: 393px minmax(360px, 420px);
+    grid-template-columns: 393px minmax(0, 420px);
     justify-content: center;
     align-items: center;
-    column-gap: clamp(56px, 8vw, 128px);
-    padding-inline: 40px;
+    column-gap: clamp(48px, 6vw, 120px);
+    padding-inline: 32px;
   }
 
   .hero {
