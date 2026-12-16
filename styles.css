@@ -69,7 +69,7 @@ body {
   position: relative;
   width: 100%;
   max-width: 393px;
-  aspect-ratio: 393 / 852;
+  aspect-ratio: 393 / 620;
   height: auto;
   background-color: var(--bg);
   overflow: hidden;
@@ -80,15 +80,15 @@ body {
 
 .hero-header {
   position: absolute;
-  top: 10.3286%;
-  left: 52.415%;
+  top: 40px;
+  left: 50%;
   transform: translateX(-50%);
   width: max-content;
   max-width: calc(100% - 32px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 36.77px;
+  gap: 24px;
   text-align: center;
   color: var(--ink);
   z-index: 1;
@@ -123,43 +123,50 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 14px;
   width: 100%;
 }
 
-.hero-link,
-.hero-handle {
-  margin: 0;
-  font-size: 30.017px;
-  font-weight: 400;
-  line-height: 39.772px;
-  letter-spacing: -0.3002px;
+.hero-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 196px;
+  padding: 10px 26px;
+  border: 1.5px solid var(--ink);
+  border-radius: 9999px;
+  background-color: var(--bg);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
   color: var(--ink);
   text-decoration: none;
-}
-
-.hero-link {
-  text-underline-offset: 5px;
-  text-decoration-thickness: 1.5px;
-  transition: opacity 0.18s ease;
+  transition: background-color 0.16s ease, color 0.16s ease,
+    transform 0.12s ease;
 }
 
 .hero-link:hover {
-  text-decoration: underline;
-  opacity: 0.72;
+  background-color: var(--ink);
+  color: var(--bg);
+}
+
+.hero-link:active {
+  transform: translateY(1px);
 }
 
 .hero-link:focus-visible {
   outline: 2px solid var(--ink);
-  outline-offset: 4px;
-  border-radius: 4px;
+  outline-offset: 3px;
 }
 
 .hero-art {
   position: absolute;
-  top: 43.5293%;
+  top: 268px;
   left: 1.5267%;
   width: 97.1914%;
-  height: 61.8697%;
+  aspect-ratio: 381.962 / 527.13;
+  height: auto;
   margin: 0;
   mix-blend-mode: luminosity;
   pointer-events: none;
@@ -178,24 +185,24 @@ body {
 }
 
 .hero-detail--seven {
-  top: 85.7546%;
-  left: 31.8066%;
-  width: 16.1763%;
-  height: 12.3917%;
+  top: 68.2486%;
+  left: 31.1549%;
+  width: 16.6438%;
+  height: 20.0286%;
 }
 
 .hero-detail--pizza {
-  top: 74.4131%;
-  left: 48.0682%;
-  width: 14.5271%;
-  height: 7.1701%;
+  top: 49.9175%;
+  left: 47.8864%;
+  width: 14.9469%;
+  height: 11.589%;
 }
 
-/* Proportional typography scaling when hero container is narrower than 393px */
+/* Proportional scaling when hero container is narrower than 393px */
 @container (max-width: 392px) {
   .hero-header {
-    left: 50%;
-    gap: 9.356cqi;
+    top: 10.18cqi;
+    gap: 6.1cqi;
   }
 
   .hero-name {
@@ -204,15 +211,23 @@ body {
     line-height: 1.325;
   }
 
-  .hero-link,
-  .hero-handle {
-    font-size: clamp(22px, 7.638cqi, 30.017px);
-    line-height: 1.325;
-  }
-
   .hero-role {
     font-size: clamp(18px, 6.11cqi, 24.013px);
     line-height: 1.656;
+  }
+
+  .hero-links {
+    gap: 3.56cqi;
+  }
+
+  .hero-link {
+    min-width: clamp(160px, 50cqi, 196px);
+    padding: 2.3cqi 6cqi;
+    font-size: clamp(15px, 4.58cqi, 18px);
+  }
+
+  .hero-art {
+    top: 68.2cqi;
   }
 }
 
@@ -227,7 +242,7 @@ body {
   display: flex;
   justify-content: center;
   border-top: 1px solid var(--border);
-  padding: 56px 24px 72px;
+  padding: 32px 24px 64px;
 }
 
 .feedback-inner {
@@ -303,7 +318,7 @@ body {
 .chip-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
 }
 
 .chip {
@@ -324,9 +339,9 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 7px 14px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
+  padding: 8px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 9999px;
   font-size: 14px;
   font-weight: 400;
   line-height: 1.2;
@@ -449,9 +464,9 @@ body {
 .submit-btn {
   width: 100%;
   margin-top: 4px;
-  padding: 13px 20px;
-  border: 1px solid var(--ink);
-  border-radius: 10px;
+  padding: 14px 24px;
+  border: 1.5px solid var(--ink);
+  border-radius: 9999px;
   background-color: var(--ink);
   color: var(--bg);
   font-family: var(--font-sans);
@@ -497,7 +512,17 @@ body {
   }
 
   .hero {
+    aspect-ratio: 393 / 852;
     align-self: end;
+  }
+
+  .hero-header {
+    top: 72px;
+    gap: 28px;
+  }
+
+  .hero-art {
+    top: 360px;
   }
 
   .feedback {
